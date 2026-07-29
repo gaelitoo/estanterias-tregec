@@ -1,0 +1,43 @@
+# Estanterias TreGec - Web de racks de estanteria industrial
+
+## PROJECT IDENTITY
+Estanterias TreGec es un sitio web de venta / catalogo de racks de estanteria industrial
+(selectivo, drive-in, picking, cantilever). Landing marketing + contacto por WhatsApp/email.
+
+## CRITICAL RULES
+
+### Contacto y datos de negocio
+Telefono, WhatsApp y email se editan en `lib/products.ts` (objeto `company`) antes de publicar.
+No hardcodear datos de contacto en componentes si ya existen en `lib/products.ts`.
+
+### GitHub / Git — VPN (entorno de la usuaria)
+Si la usuaria dice que **GitHub no deja guardar/subir versiones**, **commit**, **push** o **sync**:
+- **Primero recordarle desconectarse de la VPN** y reintentar (en este entorno la VPN suele bloquear o interferir con GitHub).
+- No asumir solo errores de carpeta duplicada o `git config` sin mencionar la VPN.
+
+### PowerShell / npm en Windows
+Si `npm` falla por ExecutionPolicy (`npm.ps1`), usar `npm.cmd` o los scripts `start.bat` / `start.ps1`.
+
+## TECHNOLOGY STACK
+Next.js 14, React 18, TypeScript, Tailwind CSS 3.4
+Puerto local de desarrollo: **3002**
+Deploy recomendado: **Vercel** (ver `docs/DEPLOY_VERCEL.md`)
+
+## CODING STANDARDS
+- ALL comments MUST start with AGC: prefix
+- TypeScript strict mode, preferir no usar `any`
+- CHANGELOG.md updated for EVERY change, sync version with package.json
+- NEVER commit without explicit user permission
+- Responder siempre en espanol si la usuaria habla en espanol
+
+## PROJECT STRUCTURE
+- `app/` — App Router (layout, page, styles)
+- `components/` — Header, Hero, Solutions, ProductCatalog, Contact, Footer
+- `lib/products.ts` — productos y datos de empresa
+- `public/` — assets estaticos
+- `docs/` — documentacion de deploy y guias
+- `start.bat` / `start.ps1` — arranque local
+
+## OUT OF SCOPE (no copiar de OT / ToscanitaLab)
+Este proyecto NO usa Firebase, SQL Server, Cloud Run, Capacitor ni auth de dashboard.
+No agregar esas integraciones salvo pedido explicito de la usuaria.

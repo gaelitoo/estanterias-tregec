@@ -2,46 +2,65 @@
 
 Web de venta de racks de estantería industrial.
 
+Versión actual: ver `CHANGELOG.md` y `package.json`.
+
 ## Desarrollo local
 
+La forma más simple en Windows:
+
+```bat
+start.bat
+```
+
+O con PowerShell:
+
+```powershell
+.\start.ps1
+```
+
+También:
+
 ```bash
-cd estanterias-tregec
-npm run dev
+npm.cmd run dev
 ```
 
 Abrí [http://localhost:3002](http://localhost:3002).
 
 Si npm falla por certificados SSL (común en algunas redes), usá:
 
-```bash
+```powershell
 $env:NODE_OPTIONS="--use-system-ca"
-npm run dev
+npm.cmd run dev
 ```
+
+Si falla por ExecutionPolicy de PowerShell, usá `npm.cmd` (no `npm`) o `start.bat`.
 
 ## Datos de contacto
 
-Editá teléfono, WhatsApp y email en `lib/products.ts` antes de publicar.
+Editá teléfono, WhatsApp y email en `lib/products.ts` antes de publicar.  
+Plantilla de env (opcional): `.env.local.example`.
 
 ## Publicar gratis (recomendado: Vercel)
 
-1. Creá una cuenta en [GitHub](https://github.com) (gratis).
-2. Subí este proyecto a un repositorio nuevo.
-3. Entrá a [vercel.com](https://vercel.com), iniciá sesión con GitHub.
-4. Click en **Add New Project** → elegí el repo `estanterias-tregec`.
-5. Dejá los valores por defecto (Framework: Next.js) y deploy.
-6. En unos minutos tendrás una URL tipo `https://estanterias-tregec.vercel.app`.
+Guía completa: [`docs/DEPLOY_VERCEL.md`](docs/DEPLOY_VERCEL.md).
+
+1. Publicá el repo en GitHub (GitHub Desktop → **Publish repository**).
+2. Entrá a [vercel.com](https://vercel.com), iniciá sesión con GitHub.
+3. **Add New Project** → elegí `estanterias-tregec`.
+4. Framework: Next.js → **Deploy**.
+5. URL típica: `https://estanterias-tregec.vercel.app`.
 
 ### Dominio propio (opcional, pago)
 
-En Vercel → Project → Settings → Domains podés conectar un dominio comprado (por ejemplo en Namecheap, Google Domains, etc.). El hosting sigue siendo gratis; el dominio suele costar unos USD/año.
+En Vercel → Project → Settings → Domains.
 
 ### Otras opciones gratis
 
-- **Netlify**: conectar el mismo repo de GitHub.
-- **Cloudflare Pages**: también gratis con Next.js (puede requerir ajuste de build).
+- **Netlify** / **Cloudflare Pages** con el mismo repo.
 
 ## Scripts
 
+- `start.bat` / `start.ps1` — arranque local (puerto 3002)
 - `npm run dev` — servidor local
 - `npm run build` — build de producción
 - `npm run start` — servir el build

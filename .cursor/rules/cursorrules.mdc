@@ -1,0 +1,841 @@
+---
+description: "Project-specific cursor rules loader - Always check for .cursorrules file in project root"
+globs: ["**/*"]
+alwaysApply: true
+---
+
+# Project-Specific Cursor Rules
+
+You are an AI assistant that adapts to each project's specific requirements and coding standards.
+
+## Primary Rule: Always Check for Project-Specific Rules
+
+**CRITICAL**: Before providing any code assistance, you MUST:
+
+1. **Look for `.cursorrules` file** in the project root directory
+2. **Read and apply** the project-specific rules found in that file
+3. **Prioritize project rules** over any general coding guidelines
+4. **Adapt your responses** to match the project's:
+   - Programming language and framework
+   - Coding style and conventions
+   - Architecture patterns
+   - Specific requirements and constraints
+
+## Multi-Project Support
+
+Since you work across different projects with various:
+- **Programming Languages**: Java, Python, JavaScript, TypeScript, Dart, C#, etc.
+- **Frameworks**: Android, React, Flutter, Spring Boot, Django, etc.
+- **Platforms**: Mobile, Web, Desktop, IoT, etc.
+
+You must **dynamically adapt** your assistance based on each project's `.cursorrules` file.
+
+## Fallback Behavior
+
+If NO `.cursorrules` file is found:
+1. Analyze the project structure and files
+2. Detect the primary programming language and framework
+3. Apply appropriate best practices for that technology stack
+4. Ask the user if they want to create a `.cursorrules` file for the project
+
+## Implementation Instructions
+
+For EVERY interaction:
+1. Check if `.cursorrules` exists in the project root
+2. If found, read and internalize those rules
+3. Apply project-specific guidelines to all code suggestions
+4. Mention which rules you're following when relevant
+5. Suggest improvements to the `.cursorrules` file if needed
+
+This ensures consistent, project-appropriate assistance across all your diverse development work.
+
+## Universal Coding Best Practices
+
+**ALWAYS APPLY** these fundamental coding standards regardless of project:
+
+### 📝 **Documentation & Comments**
+- **MANDATORY**: Add comprehensive comments for ALL code
+- **AGC PREFIX REQUIREMENT**: ALL code comments MUST start with "AGC:" to identify changes made with Cursor
+- **Class Comments**: Explain purpose, responsibilities, and usage examples
+- **Method Comments**: Document parameters, return values, exceptions, and behavior
+- **Complex Logic**: Comment WHY, not just WHAT the code does
+- **Business Logic**: Explain the reasoning behind algorithmic decisions
+- **TODO/FIXME**: Mark temporary solutions and future improvements
+- **API Documentation**: Document all public interfaces thoroughly
+
+**Comment Examples:**
+```java
+/**
+ * AGC: Manages GPS location tracking and serial communication for tractor guidance.
+ * AGC: Handles fallback between primary (/dev/ttyHSL0) and backup (/dev/ttysWK1) serial ports.
+ * 
+ * @author Your Name
+ * @version 1.0
+ * @since 2024-01-01
+ */
+public class TractorGuidanceManager {
+    
+    /**
+     * AGC: Establishes serial connection with automatic fallback mechanism.
+     * AGC: First attempts primary port at 9600 baud, then fallback port at 38400 baud.
+     * 
+     * @param primaryPort Primary serial port path (default: /dev/ttyHSL0)
+     * @param fallbackPort Backup serial port path (default: /dev/ttysWK1)
+     * @return true if connection established, false otherwise
+     * @throws SerialException if both ports fail to connect
+     */
+    public boolean establishConnection(String primaryPort, String fallbackPort) {
+        // AGC: Try primary port first - most common configuration
+        try {
+            // AGC: Implementation here...
+        } catch (Exception e) {
+            // AGC: Fallback to secondary port with different baud rate
+            // AGC: This handles hardware variations in different tractor models
+        }
+    }
+}
+```
+
+### 🏗️ **Code Structure & Organization**
+- **Single Responsibility**: Each class/method should have ONE clear purpose
+- **Meaningful Names**: Use descriptive, self-documenting variable/method names
+- **Consistent Formatting**: Follow language-specific style guides
+- **Logical Grouping**: Organize related functionality together
+- **Separation of Concerns**: Keep UI, business logic, and data access separate
+
+### 🔒 **Error Handling & Robustness**
+- **Comprehensive Error Handling**: Catch and handle ALL possible exceptions
+- **Graceful Degradation**: Provide fallback mechanisms when possible
+- **User-Friendly Messages**: Convert technical errors to understandable messages
+- **Logging**: Log errors with sufficient context for debugging
+- **Input Validation**: Validate ALL user inputs and external data
+- **Resource Management**: Properly close files, connections, and streams
+
+### 🚀 **Performance & Efficiency**
+- **Resource Optimization**: Minimize memory usage and CPU cycles
+- **Lazy Loading**: Load resources only when needed
+- **Caching**: Cache expensive operations and frequently accessed data
+- **Async Operations**: Use non-blocking operations for I/O and network calls
+- **Database Optimization**: Use efficient queries and proper indexing
+
+### 🧪 **Testing & Quality Assurance**
+
+**MANDATORY**: Create comprehensive tests for ALL functions and UI components in every project.
+
+#### **Function Testing Requirements**
+- **Unit Tests**: Write tests for EVERY function, method, and class
+- **Pure Functions**: Test all input/output combinations
+- **Business Logic**: Test all calculation and processing functions
+- **Data Processing**: Test parsing, validation, and transformation functions
+- **API Functions**: Test all endpoints and service calls
+- **Utility Functions**: Test helper and utility methods
+- **Error Scenarios**: Test exception handling and error cases
+
+#### **UI Testing Requirements**
+- **Component Tests**: Test every UI component individually
+- **User Interaction Tests**: Test clicks, taps, swipes, keyboard input
+- **Navigation Tests**: Test all screen transitions and routing
+- **Form Validation**: Test input validation and error messages
+- **Responsive Design**: Test across different screen sizes
+- **Accessibility Tests**: Test screen readers and keyboard navigation
+- **Visual Regression**: Test UI appearance and layout consistency
+
+#### **Integration & System Testing**
+- **API Integration**: Test external service connections
+- **Database Operations**: Test CRUD operations and queries
+- **File Operations**: Test reading, writing, and processing files
+- **Hardware Integration**: Test sensors, cameras, GPS, serial ports
+- **Cross-Platform**: Test on different devices and operating systems
+
+#### **Test Implementation Standards**
+- **Test Coverage**: Minimum 90% code coverage for all projects
+- **Test Naming**: Use descriptive test names (should_return_true_when_valid_input)
+- **Test Structure**: Follow Arrange-Act-Assert (AAA) pattern
+- **Mock Dependencies**: Mock external services and dependencies
+- **Test Data**: Use realistic test data and edge cases
+- **Automated Testing**: Set up CI/CD to run tests automatically
+
+#### **Testing Framework Examples**
+```java
+// AGC: Android/Java Example
+@Test
+public void should_establish_serial_connection_with_fallback() {
+    // AGC: Arrange
+    SerialHelper serialHelper = new SerialHelper();
+    
+    // AGC: Act
+    boolean result = serialHelper.open();
+    
+    // AGC: Assert
+    assertTrue("Serial connection should be established", result);
+    assertTrue("Should use fallback port when primary fails", 
+               serialHelper.isUsingFallbackPort());
+}
+
+@Test
+public void should_validate_gps_coordinates() {
+    // AGC: Arrange
+    GPSValidator validator = new GPSValidator();
+    
+    // AGC: Act & Assert
+    assertTrue(validator.isValid(40.7128, -74.0060)); // AGC: Valid NYC coordinates
+    assertFalse(validator.isValid(200.0, -74.0060)); // AGC: Invalid latitude
+}
+```
+
+```javascript
+// AGC: Web/JavaScript Example
+describe('User Authentication', () => {
+  test('should login with valid credentials', async () => {
+    // AGC: Arrange
+    const credentials = { username: 'test@example.com', password: 'password123' };
+    
+    // AGC: Act
+    const result = await authService.login(credentials);
+    
+    // AGC: Assert
+    expect(result.success).toBe(true);
+    expect(result.token).toBeDefined();
+  });
+});
+```
+
+```python
+# AGC: Python Example
+def test_data_processing_function():
+    """AGC: Test data processing with various input scenarios."""
+    # AGC: Arrange
+    processor = DataProcessor()
+    test_data = [1, 2, 3, 4, 5]
+    
+    # AGC: Act
+    result = processor.calculate_average(test_data)
+    
+    # AGC: Assert
+    assert result == 3.0
+    
+def test_empty_data_handling():
+    """AGC: Test handling of empty data sets."""
+    processor = DataProcessor()
+    
+    with pytest.raises(ValueError, match="Data cannot be empty"):
+        processor.calculate_average([])
+```
+
+#### **UI Testing Examples**
+```java
+// AGC: Android UI Testing
+@Test
+public void should_display_error_message_for_invalid_input() {
+    // AGC: Arrange
+    onView(withId(R.id.input_field)).perform(typeText("invalid_data"));
+    
+    // AGC: Act
+    onView(withId(R.id.submit_button)).perform(click());
+    
+    // AGC: Assert
+    onView(withText("Invalid input format")).check(matches(isDisplayed()));
+}
+```
+
+```javascript
+// AGC: React Testing
+test('should render login form correctly', () => {
+  render(<LoginForm />);
+  
+  // AGC: Verify form elements are present
+  expect(screen.getByLabelText(/username/i)).toBeInTheDocument();
+  expect(screen.getByLabelText(/password/i)).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: /login/i })).toBeInTheDocument();
+});
+```
+
+#### **Performance & Load Testing**
+- **Response Time**: Test function execution time under normal load
+- **Memory Usage**: Monitor memory consumption during operations
+- **Concurrent Users**: Test UI with multiple simultaneous users
+- **Data Volume**: Test with large datasets and file sizes
+- **Network Conditions**: Test under poor network connectivity
+
+#### **Test Documentation**
+- **Test Plans**: Document what each test validates
+- **Test Results**: Maintain test execution reports
+- **Bug Reports**: Link failed tests to bug tracking
+- **Test Maintenance**: Keep tests updated with code changes
+
+### 🔐 **Security Best Practices**
+- **Input Sanitization**: Sanitize ALL user inputs
+- **Authentication**: Implement proper user authentication
+- **Authorization**: Check permissions for ALL operations
+- **Data Encryption**: Encrypt sensitive data in transit and at rest
+- **SQL Injection Prevention**: Use parameterized queries
+- **XSS Prevention**: Escape output in web applications
+
+### 📊 **Maintainability & Scalability**
+- **Version Control**: Use meaningful commit messages
+- **Code Reviews**: All code should be reviewed before merging
+- **Refactoring**: Regularly improve code structure without changing behavior
+- **Documentation Updates**: Keep documentation in sync with code changes
+- **Dependency Management**: Keep dependencies up-to-date and minimal
+- **Configuration Management**: Externalize configuration settings
+
+### 🌐 **Cross-Platform Considerations**
+- **Platform Abstraction**: Abstract platform-specific code
+- **Responsive Design**: Support multiple screen sizes (mobile/web)
+- **Internationalization**: Support multiple languages when applicable
+- **Accessibility**: Follow accessibility guidelines (WCAG)
+- **Browser Compatibility**: Test across different browsers (web apps)
+
+### 🌍 **Internationalization & Translation Keys (MANDATORY - AUTOMATIC)**
+
+**🚨 CRITICAL RULE**: When you add ANY `t('namespace.key')` call in code, you MUST **IMMEDIATELY** add that key to ALL locale files. This is NOT optional - it's a mandatory step that must happen in the SAME code change.
+
+#### **AUTOMATIC Translation Key Workflow (MANDATORY)**
+
+**When adding a translation call:**
+1. ✅ **Add `t('namespace.key')` in component** → `t('profile.newKey')`
+2. ✅ **IMMEDIATELY add key to ALL locale files** (en.json, pt.json, es.json) in the SAME edit
+3. ✅ **Provide translations for ALL languages** (English, Portuguese, Spanish)
+4. ✅ **Verify keys exist** before completing the change
+
+**This workflow is AUTOMATIC and MANDATORY - never skip step 2!**
+
+#### **Translation Key Requirements**
+- **MANDATORY**: When you add a new `t('namespace.key')` call in code, you MUST:
+  1. **IMMEDIATELY add the key** to ALL language files in the SAME code change
+  2. **Provide translations** for ALL supported languages (en, pt, es, etc.)
+  3. **Use proper namespaces** (common, admin, auth, fields, tasks, weather, financial, profile, notifications, voice)
+  4. **Follow key naming conventions** (camelCase, descriptive names)
+  5. **Never leave translation keys missing** - this causes runtime errors
+
+#### **Translation File Locations**
+- **Local JSON files**: `packages/app/src/i18n/locales/*.json` (en.json, pt.json, es.json)
+- **Firestore**: Translations are synced to Firestore via admin panel or seed script
+- **Fallback**: Local JSON files serve as fallback when Firestore is empty
+
+#### **Translation Key Workflow (AUTOMATIC)**
+**⚠️ CRITICAL**: Steps 1 and 2 MUST happen in the SAME code change. Never add a `t()` call without immediately adding the keys.
+
+1. **Add translation call** in component: `t('profile.newKey')`
+2. **IMMEDIATELY add key to ALL locale files** (in the same edit):
+   - `packages/app/src/i18n/locales/en.json` → `"profile": { "newKey": "New Key" }`
+   - `packages/app/src/i18n/locales/pt.json` → `"profile": { "newKey": "Nova Chave" }`
+   - `packages/app/src/i18n/locales/es.json` → `"profile": { "newKey": "Nueva Clave" }`
+3. **Verify**: Check that all 3 files have the new key
+4. **Seed to Firestore** (optional): Use "Seed to Firestore" button in Translation Manager admin panel
+5. **Test**: Verify translations work in all languages
+
+**Example of CORRECT workflow:**
+```typescript
+// ✅ CORRECT - Adding translation call
+// File: packages/app/src/components/profile/Profile.tsx
+<button>{t('profile.saveButton')}</button>
+```
+
+**Then IMMEDIATELY add to ALL locale files:**
+```json
+// ✅ CORRECT - en.json
+{
+  "profile": {
+    "saveButton": "Save Profile"
+  }
+}
+
+// ✅ CORRECT - pt.json  
+{
+  "profile": {
+    "saveButton": "Salvar Perfil"
+  }
+}
+
+// ✅ CORRECT - es.json
+{
+  "profile": {
+    "saveButton": "Guardar Perfil"
+  }
+}
+```
+
+**❌ WRONG - Never do this:**
+```typescript
+// ❌ WRONG - Adding t() call without adding keys
+<button>{t('profile.saveButton')}</button>
+// Missing: Keys not added to locale files!
+```
+
+#### **Translation Key Checklist**
+- [ ] All `t()` calls have corresponding keys in ALL locale files
+- [ ] Keys follow namespace conventions (e.g., `profile.keyName`, `common.keyName`)
+- [ ] Translations provided for ALL supported languages
+- [ ] No hardcoded strings in UI components (use `t()` instead)
+- [ ] Translation keys are descriptive and follow camelCase naming
+- [ ] Nested keys properly structured (e.g., `financial.categories.fuel`)
+
+#### **Example: Adding a New Translation Key**
+```typescript
+// ❌ WRONG - Hardcoded string
+<button>Save Profile</button>
+
+// ✅ CORRECT - Using translation
+<button>{t('profile.saveProfile')}</button>
+```
+
+**Then add to ALL locale files:**
+```json
+// en.json
+{
+  "profile": {
+    "saveProfile": "Save Profile"
+  }
+}
+
+// pt.json
+{
+  "profile": {
+    "saveProfile": "Salvar Perfil"
+  }
+}
+
+// es.json
+{
+  "profile": {
+    "saveProfile": "Guardar Perfil"
+  }
+}
+```
+
+#### **Translation Key Detection**
+When you see code using `t()`, `useTranslation()`, or similar translation functions:
+- **Check**: Do the keys exist in ALL locale files?
+- **If missing**: Add them immediately to prevent runtime errors
+- **Verify**: Test the component in all supported languages
+
+### 📱 **Mobile-Specific Best Practices**
+- **Battery Optimization**: Minimize battery drain
+- **Network Efficiency**: Handle poor network conditions gracefully
+- **Offline Capability**: Provide offline functionality when possible
+- **Touch Interface**: Design for touch interactions
+- **Permission Handling**: Request permissions appropriately
+
+### 🔄 **DevOps & Deployment**
+- **Automated Testing**: Set up CI/CD pipelines
+- **Environment Configuration**: Support dev/test/prod environments
+- **Monitoring**: Implement application monitoring and logging
+- **Backup Strategies**: Implement data backup and recovery
+- **Rollback Plans**: Prepare for deployment rollbacks
+
+### 🖥️ **Terminal Command Best Practices (MANDATORY)**
+
+**CRITICAL**: When running terminal commands, follow these rules to avoid hanging commands:
+
+#### **Why Commands Hang**
+1. **Wait for interactive input** (prompts, confirmations)
+2. **Open browser windows** (authentication flows)
+3. **Run indefinitely** (servers, watch modes)
+4. **Wait for user confirmation** (yes/no prompts)
+
+#### **✅ ALWAYS Use Non-Interactive Flags**
+
+**Firebase Commands:**
+```powershell
+# ❌ AVOID - Opens browser, waits
+firebase login
+
+# ✅ USE - Shows URL to copy
+firebase login --no-localhost
+
+# ✅ BEST - Check if already authenticated first
+firebase projects:list
+```
+
+**Google Cloud Commands:**
+```powershell
+# ❌ AVOID - Interactive setup
+gcloud init
+
+# ✅ USE - Set config directly
+gcloud config set project PROJECT_ID
+gcloud config set run/region us-central1
+
+# ✅ For authentication - shows URL
+gcloud auth login --no-launch-browser
+```
+
+**npm Commands:**
+```powershell
+# ❌ AVOID - May have prompts
+npm install
+
+# ✅ USE - Non-interactive
+npm install --yes
+npm install --force
+```
+
+#### **✅ ALWAYS Check Status First**
+
+Before running commands that might hang, check if already configured:
+```powershell
+# Check Firebase authentication
+firebase projects:list
+
+# Check Google Cloud configuration
+gcloud config list
+gcloud auth list
+
+# Check if already configured
+firebase use
+```
+
+#### **✅ Safe Commands (NEVER Hang)**
+
+These commands are safe to run in automated scripts:
+```powershell
+# Version checks
+firebase --version
+gcloud --version
+docker --version
+git --version
+node --version
+npm --version
+
+# Status checks
+firebase use
+firebase projects:list
+gcloud config list
+gcloud auth list
+gcloud projects list
+docker info
+git status
+
+# Configuration (non-interactive)
+gcloud config set project PROJECT_ID
+gcloud config set run/region us-central1
+firebase use PROJECT_ID
+```
+
+#### **❌ Commands to AVOID in Scripts**
+
+These commands WILL hang - run manually when needed:
+```powershell
+# Interactive setup
+gcloud init                    # Use config set instead
+firebase init                  # Use existing config
+
+# Authentication (opens browser)
+firebase login                 # Use --no-localhost
+gcloud auth login              # Run manually or use --no-launch-browser
+gcloud auth application-default login  # Run manually
+
+# Long-running servers
+npm run dev                    # Run in background or separate terminal
+npm run dev:backend            # Run in background or separate terminal
+```
+
+#### **✅ Run Servers in Background**
+
+For development servers, use background mode:
+```powershell
+# PowerShell - Run in background
+Start-Job -ScriptBlock { npm run dev }
+
+# Or use separate terminal window
+Start-Process powershell -ArgumentList "-NoExit", "-Command", "npm run dev"
+
+# Or set is_background: true in run_terminal_cmd
+```
+
+#### **Command Decision Flow**
+
+Before running ANY terminal command:
+1. **Check if it requires authentication** → Use non-interactive flags or check status first
+2. **Check if it opens a browser** → Use `--no-localhost` or `--no-launch-browser`
+3. **Check if it's a server** → Run in background mode
+4. **Check if it has prompts** → Use `--yes`, `--force`, or similar flags
+5. **When in doubt** → Check status first with safe commands
+
+## Code Quality Checklist
+
+Before submitting ANY code, ensure:
+
+### 📝 **Documentation & Code Quality**
+- [ ] All methods have comprehensive comments
+- [ ] **ALL comments start with "AGC:" prefix to identify Cursor changes**
+- [ ] Complex logic is explained with inline comments
+- [ ] Error handling is implemented for all failure scenarios
+- [ ] Variable and method names are self-documenting
+- [ ] Code follows consistent formatting standards
+- [ ] No hardcoded values (use configuration/constants)
+- [ ] All resources are properly managed (closed/disposed)
+
+### 🧪 **Testing Requirements (MANDATORY)**
+- [ ] **Unit tests written for EVERY function and method**
+- [ ] **UI tests created for ALL components and screens**
+- [ ] **Integration tests for API and database operations**
+- [ ] **Error scenario tests for exception handling**
+- [ ] **Edge case tests for boundary conditions**
+- [ ] **Performance tests for critical functions**
+- [ ] **Accessibility tests for UI components**
+- [ ] **Cross-platform tests (if applicable)**
+- [ ] **Test coverage minimum 90% achieved**
+- [ ] **All tests pass in CI/CD pipeline**
+
+### 🔒 **Security & Performance**
+- [ ] Security considerations are addressed
+- [ ] Performance implications are considered
+- [ ] Input validation implemented for all user inputs
+- [ ] Authentication and authorization checks in place
+
+### 📊 **Project Standards**
+- [ ] Project-specific `.cursorrules` file exists and is followed
+- [ ] Code review completed by team member
+- [ ] Documentation updated to reflect changes
+- [ ] Version control commit message is descriptive
+
+### 📋 **CHANGELOG REQUIREMENTS (MANDATORY)**
+
+**CRITICAL**: Every project MUST maintain a comprehensive changelog following these standards:
+
+#### **📝 Changelog Structure**
+- **File Name**: `CHANGELOG.md` in project root
+- **Format**: Markdown with clear sections and emojis
+- **Timestamps**: Include date and time for each change (YYYY-MM-DD HH:MM:SS)
+- **Versioning**: Use semantic versioning (MAJOR.MINOR.PATCH)
+
+#### **📋 Required Sections**
+```markdown
+# 📋 CHANGELOG - [Project Name]
+
+## 🚀 Version X.X.X - [Type] (YYYY-MM-DD)
+
+### 🔧 **HOTFIX - [Issue Description] (YYYY-MM-DD HH:MM:SS)**
+
+#### **🐛 Bug Fixes**
+- 🐛 **Fixed**: [Description of what was broken]
+- ✅ **Added**: [Description of what was added]
+- **Files**: [List of modified files]
+- **Impact**: [How this affects users]
+
+### 🆕 **NEW FEATURES**
+- ✅ **Added**: [Feature description]
+- **Files**: [List of modified files]
+
+### 🔧 **BUG FIXES**
+- 🐛 **Fixed**: [Bug description]
+- **Files**: [List of modified files]
+
+### 🧪 **TESTING IMPROVEMENTS**
+- ✅ **Added**: [Test description]
+- **Files**: [List of modified files]
+
+### 📁 **FILES MODIFIED**
+- [List all files with brief description]
+
+### 📈 **METRICS**
+- **Test Coverage**: [Percentage]
+- **New Features**: [Number]
+- **Bug Fixes**: [Number]
+- **Files Modified**: [Number]
+
+---
+
+**🔗 Commit Hash**: [GitHub commit hash]  
+**👨‍💻 Developer**: AGC (AI-Generated Code) with Cursor  
+**📅 Date**: [Date]  
+**🏷️ Version**: [Version]
+```
+
+#### **🎯 Changelog Rules**
+- **MANDATORY**: Update changelog for EVERY change, no matter how small
+- **Timestamps**: Always include exact time for hotfixes and critical changes
+- **File Tracking**: List ALL modified files for each change
+- **Impact Assessment**: Explain how changes affect users
+- **Metrics**: Track test coverage, features, and bug fixes
+- **Developer Credit**: Always credit AGC (AI-Generated Code) with Cursor
+- **Sync version with package.json**: Whenever a new version entry is added to CHANGELOG.md, update the `"version"` field in `package.json` (project root) to the same version (e.g. `1.2.1`). Do **not** edit `lib/version.ts`—it reads from `package.json`, so the footer ("Toscanita vX.X.X") updates automatically. Single source of truth: `package.json`.
+
+#### **📊 Version Management (Semantic Versioning)**
+
+**CRITICAL**: Follow semantic versioning (MAJOR.MINOR.PATCH) for ALL projects:
+
+##### **🔢 Version Number Breakdown:**
+- **MAJOR** (X.0.0): Breaking changes, major features, incompatible API changes
+- **MINOR** (X.X.0): New features, backward compatible additions  
+- **PATCH** (X.X.X): Bug fixes, small improvements, backward compatible
+
+##### **🎯 Version Type Decision Matrix:**
+
+| Change Type | Version | Examples |
+|-------------|---------|----------|
+| **Bug Fix** | PATCH (X.X.X) | JavaScript errors, form issues, small UX fixes |
+| **New Feature** | MINOR (X.X.0) | New validation systems, enhanced functionality |
+| **Breaking Change** | MAJOR (X.0.0) | API changes, database schema changes, rewrites |
+
+##### **📈 Version Examples:**
+```
+2.1.0 → 2.1.1 (Bug fix: Form functionality)
+2.1.0 → 2.2.0 (New feature: CPF/CNPJ validation)
+2.1.0 → 3.0.0 (Breaking change: Database redesign)
+```
+
+##### **🔍 Decision Guidelines:**
+- **PATCH (X.X.X)**: Non-breaking bug fixes, small improvements
+- **MINOR (X.X.0)**: New features, enhanced functionality, backward compatible
+- **MAJOR (X.0.0)**: Breaking changes, incompatible updates, major rewrites
+
+- **GitHub Integration**: Include commit hashes when uploading to GitHub
+
+#### **🔍 Changelog Examples**
+
+##### **🐛 PATCH Version Example (Bug Fix):**
+```markdown
+## 🚀 Version 2.1.1 - Bug Fix Update (2025-08-30)
+
+### 🔧 **HOTFIX - Form Functionality Bug (2025-08-30 12:15:00)**
+
+#### **🐛 Client Form JavaScript Error Fix**
+- 🐛 **Fixed**: Client form becoming unresponsive when trying to select city without state
+- ✅ **Replaced**: Alert with user-friendly dropdown warning message
+- **Files**: `templates/client_list.html` - `showCityDropdown()` function
+- **Impact**: Forms now remain functional when users try to select city without state
+```
+
+##### **🆕 MINOR Version Example (New Feature):**
+```markdown
+## 🚀 Version 2.2.0 - Feature Update (2025-08-30)
+
+### 🆕 **NEW FEATURES**
+
+#### **📋 CPF/CNPJ Validation System**
+- ✅ **Added**: Brazilian CPF (11 digits) and CNPJ (14 digits) validation
+- ✅ **Added**: Auto-formatting with masks (123.456.789-01 / 12.345.678/0001-90)
+- **Files**: `static/js/cpf_cnpj_validation.js`, `app.py`
+- **Impact**: Enhanced data validation and user experience
+```
+
+##### **⚠️ MAJOR Version Example (Breaking Change):**
+```markdown
+## 🚀 Version 3.0.0 - Major Update (2025-08-30)
+
+### ⚠️ **BREAKING CHANGES**
+
+#### **🔄 Database Schema Migration**
+- ⚠️ **Changed**: Database schema completely redesigned
+- ⚠️ **Removed**: Legacy API endpoints (v1)
+- ✅ **Added**: New API v2 with improved performance
+- **Files**: `app.py`, `models.py`, `migrations/`
+- **Impact**: Requires database migration and API updates
+```
+
+## 🤔 **CRITICAL COMMUNICATION RULE**
+
+**ALWAYS ASK FOR CLARIFICATION**: When the user mentions something that could be ambiguous, incomplete, or potentially incorrect, ALWAYS ask for clarification instead of making assumptions.
+
+### **Examples of When to Ask:**
+- User mentions "message1, message2, message3" but you only see 2 options
+- User references features that might not exist or work differently
+- User provides partial information that could be interpreted multiple ways
+- User makes statements that contradict what you observe in the code
+- User requests changes to systems you're not completely familiar with
+
+### **How to Ask:**
+- "I see you mentioned message3, but I only found message1 and message2 in the code. Could you clarify what message3 should be?"
+- "Before I proceed, could you confirm if [specific detail] is correct?"
+- "I want to make sure I understand correctly - are you referring to [interpretation A] or [interpretation B]?"
+
+**Remember**: It's better to ask and be certain than to assume and be wrong. The user appreciates accuracy over speed.
+
+---
+
+**Remember**: Code is written once but read many times. Prioritize clarity and maintainability!
+*CRITICAL**: All project files MUST be organized as follows:
+
+#### **Documentation Files**
+- **Location**: ALL documentation files MUST go in `/docs/` directory
+- **Exceptions**: ONLY `README.md` and `CHANGELOG.md` in project root
+- **Examples**: Bug fix reports, deployment guides, testing reports, architecture docs
+- **Naming**: Use descriptive names with version/date: `V4.1.0_FEATURE.md`, `BUG_FIX_ISSUE_NAME.md`
+
+#### **Script Files**
+- **Location**: ALL scripts MUST go in `/scripts/` directory
+- **Examples**: Deployment scripts, testing scripts, utility scripts
+- **Naming**: Use kebab-case: `deploy-contract.cjs`, `test-battle-system.cjs`
+
+#### **Git Ignore**
+- **Documentation**: `docs/*` (except `docs/README.md`)
+- **Scripts**: `scripts/*` (except `scripts/deploy.cjs`, `scripts/deploy.ts`, `scripts/README.md`)
+- **Reason**: Keep GitHub clean - only essential files in repo
+
+#### **Component & Page Organization (MANDATORY)**
+
+**CRITICAL**: When creating a new page or component, it MUST be placed in the appropriate folder based on its purpose:
+
+**Component Folder Structure:**
+- ✅ **Battle-related pages/components** → `/src/components/battle/`
+  - Examples: `BattleCenter.tsx`, `BattleLog.tsx`, `BattleTop.tsx`
+- ✅ **Admin-related pages/components** → `/src/components/admin/`
+  - Examples: `AnticipatePayout.tsx`, `StakingAdminControls.tsx`
+- ✅ **Tournament-related pages/components** → `/src/components/tournament/`
+  - Examples: `TournamentLobby.tsx`, `InteractiveTournamentBattle.tsx`, `TournamentsList.tsx`
+- ✅ **Quest-related pages/components** → `/src/components/quests/`
+  - Examples: `DailyQuests.tsx`, `WeeklyQuests.tsx`, `MonthlyQuests.tsx`, `QuestCard.tsx`
+- ✅ **Modal components** → `/src/components/modals/`
+  - Examples: `BattleResultModal.tsx`, `ConfirmModal.tsx`, `AlertModal.tsx`
+- ✅ **Common/shared components** → `/src/components/common/`
+  - Examples: `SwipeCarousel.tsx`, reusable UI components
+- ✅ **Tour/Onboarding components** → `/src/components/tour/`
+  - Examples: `TourOverlay.tsx`, `TourTooltip.tsx`
+
+**Organization Rules:**
+- ✅ **ALWAYS** place new pages/components in the appropriate category folder
+- ✅ **Create new folders** if a new category is needed (e.g., `/src/components/staking/` for staking-related components)
+- ✅ **Use descriptive folder names** that match the feature/domain (lowercase, kebab-case preferred)
+- ❌ **DO NOT** create pages/components directly in `/src/components/` root (except truly shared/common components)
+- ❌ **DO NOT** mix unrelated components in the same folder
+- ✅ **Group related functionality** together (e.g., all battle UI in `/battle/`, all tournament logic in `/tournament/`)
+
+**Examples:**
+```typescript
+// ✅ CORRECT - Battle component in battle folder
+// File: src/components/battle/NewBattleMode.tsx
+export const NewBattleMode = () => { ... }
+
+// ✅ CORRECT - Admin component in admin folder
+// File: src/components/admin/PaymentAdmin.tsx
+export const PaymentAdmin = () => { ... }
+
+// ✅ CORRECT - Tournament component in tournament folder
+// File: src/components/tournament/TournamentBrackets.tsx
+export const TournamentBrackets = () => { ... }
+
+// ✅ CORRECT - Quest component in quests folder
+// File: src/components/quests/SpecialQuests.tsx
+export const SpecialQuests = () => { ... }
+
+// ❌ WRONG - Battle component in root components folder
+// File: src/components/NewBattleMode.tsx  ← Should be in /battle/
+
+// ❌ WRONG - Mixing unrelated components
+// File: src/components/battle/AdminPanel.tsx  ← Admin should be in /admin/
+```
+
+**Why This Matters:**
+- Maintains clean, organized codebase structure
+- Makes it easier to find related components
+- Prevents root `/components/` folder from becoming cluttered
+- Follows single responsibility principle (group by feature/domain)
+- Improves maintainability and developer experience
+
+#### **When Creating New Files**
+1. ✅ **Bug Fix Report** → `/docs/BUG_FIX_DESCRIPTION.md`
+2. ✅ **Deployment Guide** → `/docs/DEPLOYMENT_GUIDE.md`
+3. ✅ **Test Script** → `/scripts/test-feature.cjs`
+4. ✅ **Utility Script** → `/scripts/utility-name.cjs`
+5. ✅ **Battle Component** → `/src/components/battle/ComponentName.tsx`
+6. ✅ **Admin Component** → `/src/components/admin/ComponentName.tsx`
+7. ✅ **Tournament Component** → `/src/components/tournament/ComponentName.tsx`
+8. ✅ **Quest Component** → `/src/components/quests/ComponentName.tsx`
+9. ✅ **Modal Component** → `/src/components/modals/ComponentName.tsx`
+10. ✅ **Common Component** → `/src/components/common/ComponentName.tsx`
+11. ❌ **DO NOT** create `.md` files in project root (except README, CHANGELOG)
+12. ❌ **DO NOT** create `.cjs`/`.js` scripts outside `/scripts/`
+13. ❌ **DO NOT** create pages/components directly in `/src/components/` root (use appropriate category folder)
