@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #14181f;
+  --foreground: #f2f0eb;
+  --ember: #e08a2b;
+  --steel-line: rgba(224, 138, 43, 0.45);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-ember px-6 py-3 font-semibold text-steel-950 transition duration-300 hover:bg-ember-soft active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 border border-white/30 bg-white/5 px-6 py-3 font-semibold text-white backdrop-blur-sm transition duration-300 hover:border-ember hover:bg-white/10 active:scale-[0.98];
+  }
+
+  .section-pad {
+    @apply px-5 py-20 sm:px-8 lg:px-12 lg:py-28;
+  }
+
+  .rack-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+}
