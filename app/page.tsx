@@ -1,21 +1,22 @@
-import { Header } from "@/components/Header";
-import { Hero } from "@/components/Hero";
-import { ProductCatalog } from "@/components/ProductCatalog";
-import { Solutions } from "@/components/Solutions";
-import { Contact } from "@/components/Contact";
-import { Footer } from "@/components/Footer";
+import { Hero } from "@/components/home/Hero";
+import { TrustBar } from "@/components/home/TrustBar";
+import { ValueProps } from "@/components/home/ValueProps";
+import { FeaturedProducts } from "@/components/home/FeaturedProducts";
+import { GalleryPreview } from "@/components/home/GalleryPreview";
+import { ProcessSection } from "@/components/home/ProcessSection";
+import { CtaBand } from "@/components/home/CtaBand";
 
+/** AGC: Portada. Orden narrativo: propuesta, prueba social, valor, catálogo, obra, proceso y cierre. */
 export default function Home() {
   return (
     <>
-      <Header />
-      <main>
-        <Hero />
-        <ProductCatalog />
-        <Solutions />
-        <Contact />
-      </main>
-      <Footer />
+      <Hero />
+      <TrustBar />
+      <ValueProps />
+      <FeaturedProducts />
+      <GalleryPreview />
+      <ProcessSection />
+      <CtaBand />
     </>
   );
 }

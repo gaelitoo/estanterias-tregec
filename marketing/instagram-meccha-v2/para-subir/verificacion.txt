@@ -1,0 +1,6 @@
+CARRUSEL v2 — 5 fotos originales + camaleón por zona
+n1 pose=pie xy=(78, 312) w=42 changed=3851 outside=0 files=01-n1-desafio.jpg,02-n1-revelacion.jpg
+n2 pose=arriba xy=(214, 292) w=38 changed=2796 outside=0 files=03-n2-desafio.jpg,04-n2-revelacion.jpg
+n3 pose=circulo xy=(248, 398) w=36 changed=2208 outside=0 files=05-n3-desafio.jpg,06-n3-revelacion.jpg
+n4 pose=pie xy=(640, 452) w=34 changed=2439 outside=0 files=07-n4-desafio.jpg,08-n4-revelacion.jpg
+n5 pose=circulo2 xy=(478, 508) w=33 changed=1532 outside=0 files=09-n5-desafio.jpg,10-n5-revelacion.jpg

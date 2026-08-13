@@ -1,0 +1,6 @@
+FOTO 1 v3 — recorte completo + camuflaje profesional
+original=(768, 1024)
+doll_bbox=(78, 312, 118, 423)
+changed_region=(76, 312, 124, 427)
+changed_pixels=3476
+outside_pixels=0

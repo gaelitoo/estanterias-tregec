@@ -1,8 +1,27 @@
 # Estanterías TreGec
 
-Web de venta de racks de estantería industrial.
+Sitio de venta de racks y estanterías industriales. Next.js 14 (App Router), React 18,
+TypeScript y Tailwind CSS.
 
 Versión actual: ver `CHANGELOG.md` y `package.json`.
+
+## Estructura del sitio
+
+| Ruta | Contenido |
+| --- | --- |
+| `/` | Portada: hero, sectores, diferenciales, destacados, galería, proceso y contacto |
+| `/productos` | Catálogo filtrable por tipo de carga, con buscador |
+| `/productos/[slug]` | Ficha de cada sistema: specs, prestaciones, aplicaciones y relacionados |
+| `/galeria` | Fotos reales de instalaciones, con filtros y visor a pantalla completa |
+| `/nosotros` | Cómo trabajamos, compromisos, proceso y sectores |
+| `/contacto` | Canales directos, formulario de cotización y preguntas frecuentes |
+
+## Dónde se edita cada cosa
+
+- **Contacto (teléfono, WhatsApp, email, horario)**: objeto `company` en `lib/products.ts`
+- **Catálogo de productos**: array `products` en `lib/products.ts`
+- **Menú, galería, proceso, sectores y FAQ**: `lib/content.ts`
+- **Fotos**: `public/galeria/` (referenciadas desde `lib/content.ts` y `lib/products.ts`)
 
 ## Desarrollo local
 

@@ -35,3 +35,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# AGC: cache de los scripts python de marketing
+__pycache__/
+*.pyc
