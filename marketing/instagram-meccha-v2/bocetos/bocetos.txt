@@ -1,0 +1,10 @@
+BOCETOS n3-n5 — velo tipo n1 (PNG sin perdida)
+n3 a-suave xy=(271,398) w=41 veil=0.22 rim=0.1
+n3 b-medio xy=(271,398) w=41 veil=0.32 rim=0.14
+n3 c-visible xy=(271,398) w=41 veil=0.44 rim=0.18
+n4 a-suave xy=(675,430) w=49 veil=0.22 rim=0.1
+n4 b-medio xy=(675,430) w=49 veil=0.32 rim=0.14
+n4 c-visible xy=(675,430) w=49 veil=0.44 rim=0.18
+n5 a-suave xy=(509,490) w=42 veil=0.22 rim=0.1
+n5 b-medio xy=(509,490) w=42 veil=0.32 rim=0.14
+n5 c-visible xy=(509,490) w=42 veil=0.44 rim=0.18

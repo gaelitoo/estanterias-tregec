@@ -38,17 +38,18 @@ POSES = {
     "circulo2": ASSETS / "muneco-pose-circulo2-chroma.png",
 }
 
-# AGC: Dificultad 1→5 = mejor escondite + más proyección, no achicar el muñeco.
-# AGC: Tamaño Instagram: ~32–42 px de ancho sobre fotos 768 px.
+# AGC: Mismos escondites que las revelaciones. Dificultad = camuflaje de color, no borrar el muñeco.
+# AGC: n1 en el cajón verde; n5 en la caja FRAGIL (más a la vista, igual de pintado).
 LEVELS = [
     {
         "photo": PHOTOS[0],
         "pose": "pie",
         "xy": (78, 312),
-        "width": 42,
-        "volume": 0.22,
-        "edge_melt": 0.04,
-        "shadow": 34,
+        "width": 44,
+        "contrast": 0.82,
+        "bg_mix": 0.16,
+        "edge_melt": 0.08,
+        "shadow": 24,
         "mirror": False,
         "label": "1  ·  fácil",
         "phrase": "¿LO ENCONTRÁS?  👀",
@@ -57,10 +58,11 @@ LEVELS = [
         "photo": PHOTOS[1],
         "pose": "arriba",
         "xy": (214, 292),
-        "width": 38,
-        "volume": 0.14,
-        "edge_melt": 0.16,
-        "shadow": 24,
+        "width": 42,
+        "contrast": 0.70,
+        "bg_mix": 0.22,
+        "edge_melt": 0.10,
+        "shadow": 16,
         "mirror": False,
         "label": "2  ·  medio",
         "phrase": "Está ahí. Pero… ¿dónde?",
@@ -69,10 +71,11 @@ LEVELS = [
         "photo": PHOTOS[2],
         "pose": "circulo",
         "xy": (248, 398),
-        "width": 36,
-        "volume": 0.11,
-        "edge_melt": 0.22,
-        "shadow": 16,
+        "width": 42,
+        "contrast": 0.58,
+        "bg_mix": 0.28,
+        "edge_melt": 0.11,
+        "shadow": 10,
         "mirror": False,
         "label": "3  ·  difícil",
         "phrase": "Tenés 10 segundos. ¿Lo ves?",
@@ -81,10 +84,11 @@ LEVELS = [
         "photo": PHOTOS[3],
         "pose": "pie",
         "xy": (640, 452),
-        "width": 34,
-        "volume": 0.05,
-        "edge_melt": 0.42,
-        "shadow": 8,
+        "width": 40,
+        "contrast": 0.50,
+        "bg_mix": 0.32,
+        "edge_melt": 0.12,
+        "shadow": 6,
         "mirror": True,
         "label": "4  ·  muy difícil",
         "phrase": "Cada vez más difícil.",
@@ -93,10 +97,11 @@ LEVELS = [
         "photo": PHOTOS[4],
         "pose": "circulo2",
         "xy": (478, 508),
-        "width": 33,
-        "volume": 0.02,
-        "edge_melt": 0.55,
-        "shadow": 4,
+        "width": 42,
+        "contrast": 0.44,
+        "bg_mix": 0.34,
+        "edge_melt": 0.10,
+        "shadow": 5,
         "mirror": False,
         "label": "5  ·  extremo",
         "phrase": "El último. ¿Lo ves?",
@@ -142,10 +147,11 @@ def paint_chameleon(
     photo: Image.Image,
     xy: tuple[int, int],
     width: int,
-    volume: float,
+    contrast: float,
+    bg_mix: float,
     edge_melt: float,
 ) -> Image.Image:
-    """AGC: Each doll pixel copies the photo behind it; volume/edge_melt control how findable it is."""
+    """AGC: Paint the doll with the local color; keep 3D shading so the blob stays findable."""
     w = width
     h = int(doll.height * (w / max(doll.width, 1)))
     doll = doll.resize((w, h), Image.Resampling.LANCZOS)
@@ -158,21 +164,29 @@ def paint_chameleon(
     rh, rw = max(0, y1 - y0), max(0, x1 - x0)
     if rh > 0 and rw > 0:
         region[:rh, :rw] = photo_arr[y0:y1, x0:x1]
+    alpha = d[:, :, 3] / 255.0
+    solid = alpha > 0.35
     rgb = d[:, :, :3]
     luma = (0.299 * rgb[:, :, 0] + 0.587 * rgb[:, :, 1] + 0.114 * rgb[:, :, 2]) / 255.0
-    mod = 1.0 + (luma - 0.55) * volume
-    painted = region * mod[..., None]
-    rng = np.random.default_rng(11 + width)
-    painted += rng.normal(0, 0.55, painted.shape)
+    if np.any(solid):
+        target = np.median(region[solid], axis=0)
+    else:
+        target = np.median(region.reshape(-1, 3), axis=0)
+    # AGC: Game-style paint: sampled hue + doll lighting. Never 100% photo projection.
+    shade = 1.0 + (luma - 0.62) * contrast
+    painted = np.clip(target[None, None, :] * shade[..., None], 0, 255)
+    mix = float(np.clip(bg_mix, 0.0, 0.40))
+    painted = painted * (1.0 - mix) + region * mix
     if edge_melt > 0:
-        a = d[:, :, 3] / 255.0
-        interior = Image.fromarray((a * 255).astype(np.uint8), "L").filter(ImageFilter.MinFilter(3))
+        interior = Image.fromarray((alpha * 255).astype(np.uint8), "L").filter(ImageFilter.MinFilter(3))
         interior_a = np.array(interior).astype(np.float32) / 255.0
-        mix = np.clip(edge_melt * (1.0 - interior_a), 0, 1)
-        painted = painted * (1.0 - mix[..., None]) + region * mix[..., None]
+        edge = np.clip(edge_melt * (1.0 - interior_a), 0, 1)
+        painted = painted * (1.0 - edge[..., None]) + region * edge[..., None]
+    rng = np.random.default_rng(11 + width)
+    painted += rng.normal(0, 0.35, painted.shape)
     d[:, :, :3] = np.clip(painted, 0, 255)
     out = Image.fromarray(d.astype(np.uint8), "RGBA")
-    a = out.split()[3].filter(ImageFilter.GaussianBlur(0.3))
+    a = out.split()[3].filter(ImageFilter.GaussianBlur(0.35))
     out.putalpha(a)
     return out
 
@@ -288,7 +302,13 @@ def main() -> None:
         if lvl["mirror"]:
             doll = ImageOps.mirror(doll)
         painted = paint_chameleon(
-            doll, src, lvl["xy"], lvl["width"], lvl["volume"], lvl["edge_melt"]
+            doll,
+            src,
+            lvl["xy"],
+            lvl["width"],
+            lvl["contrast"],
+            lvl["bg_mix"],
+            lvl["edge_melt"],
         )
         hidden_src, bbox = composite(src, painted, lvl["xy"], lvl["width"], lvl["shadow"])
         reveal_src, _ = composite(src, doll, lvl["xy"], lvl["width"], max(8, lvl["shadow"] // 2))
@@ -302,6 +322,7 @@ def main() -> None:
         check = verify(src, hidden_src.convert("RGB"))
         report.append(
             f"n{i} pose={lvl['pose']} xy={lvl['xy']} w={lvl['width']} "
+            f"contrast={lvl['contrast']} mix={lvl['bg_mix']} "
             f"changed={check['changed']} outside={check['outside']} files={a_name},{b_name}"
         )
         slide += 2
